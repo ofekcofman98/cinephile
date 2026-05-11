@@ -1,109 +1,108 @@
 # 🎬 Final Project: Cinephile Movie Database
 
-Congratulations on completing the React Bootcamp!  
-You’ve mastered the fundamentals of building data-driven applications.  
-
-Now, it’s time to take off the training wheels and build your first solo project from scratch.
+Congratulations on completing the React Bootcamp! You’ve mastered the fundamentals of building data-driven applications. Now, it’s time to take off the training wheels and build your first solo project from scratch.
 
 ---
 
-## 🎯 The Objective
+# The Objective
 
-Your task is to build **Cinephile**, a movie discovery dashboard.
-
-This project will require you to combine everything you’ve learned:
-- Managing component state
-- Fetching real-world data from an external API
-- Structuring a React application
+Your task is to build Cinephile, a movie discovery dashboard. This project will require you to combine everything you’ve learned—from managing component state to fetching real-world data from an external API.
 
 ---
 
-## 🚀 Key Features to Implement
+# 🚀 Key Features to Implement
 
-### 🎞️ Movie Grid
-- Render a list of movies fetched from an API (**OMDb API**).
-- Each movie must display:
-  - Title
-  - Year
-  - Rating
-  - Poster
-- Support infinite scrolling:
-  - If movies don’t fit in one page, scrolling should load more.
-- 💡 Hint: The `"search"` API returns more data than `"get by id/title"`.
+## The Movie Grid
+  Render a list of movies fetched from a source (Use OMDb API).
+
+  Each movie must show its Title, Year, Rating, and Poster.
+
+  If the movies don’t fit in a single page, scrolling up will reveal more.
+
+  Hint: The “search” api provides more data than the “get by id/title” api, that you might need in order to complete the tasks.
 
 ---
 
-### 🔍 Live Search
-- Create a search bar.
-- Filter movies dynamically as the user types.
+## Live Search
+  Create a search bar that filters the list of movies as the user types.
 
 ---
 
-### 📄 Details View
-- Clicking a movie switches from **Home view → Details view**.
-- Display:
-  - Plot summary
-  - Cast
-  - Backdrop (if available)
+## A Details View
+  When a user clicks a movie card, the app should switch from the "Home" view to a "Details" view.
+
+  Show the plot summary, the cast, and a backdrop.
 
 ---
 
-### ⏳ Loading & Error States
-- Show a visual loader while fetching data.
-- Handle edge cases:
-  - No results → show a friendly message
-  - Errors → display error state
+## Loading & Error States
+  Show a visual loader while the data is being fetched.
+
+  Handle cases where no movies are found with a friendly "No results" message.
 
 ---
 
-## 🛠️ Technical Requirements
+# 🛠️ Technical Requirements
 
-Your solution must demonstrate the following:
+  To pass the "Screen Test," your code must demonstrate the following skills:
 
-### 🧩 Functional Components & Props
-- Break UI into reusable components:
-  - `MovieCard`
-  - `SearchBar`
-  - `Button`
-  - etc.
+## Functional Components & Props
+  Break your UI into reusable pieces (e.g., MovieCard, SearchBar, Button).
 
 ---
 
-### 🧠 State Management (`useState`)
-Manage:
-- Search query
-- Movie list
-- Current view (Home / Details)
+## State Management (useState)
+  Manage the search query, the list of movies, and the current "view" (Home vs. Details).
 
 ---
 
-### 🔄 Side Effects (`useEffect`)
-- Fetch movie data:
-  - On initial load
-  - When search query changes
+## Side Effects (useEffect)
+  Fetch the movie data when the app mounts or when the search query changes.
 
 ---
 
-### 🔀 Conditional Rendering
-Handle multiple UI states:
-- Loading
-- Error
-- Home
-- Details
+## Conditional Rendering
+  Seamlessly switch between the Loading, Error, Home, and Details states.
 
 ---
 
-## 🌟 Bonus Challenges
+# 🌟 Bonus Challenges
 
-### 🌙 Global Settings (Context API)
-- Implement Dark Mode / Light Mode toggle
-
----
-
-### 🎯 Auto-Focus (`useRef`)
-- Automatically focus the search bar on page load
+## Global Settings
+  Use the Context API to allow users to toggle between "Dark Mode" and "Light Mode."
 
 ---
 
-### 🌐 Routing (React Router)
-- Give each movie a unique URL:
+## Auto-Focus
+  Use useRef to automatically focus the search bar when the page loads.
+
+---
+
+## Routing
+  Use React Router to give every movie its own unique URL (e.g., /movie/123).
+
+---
+
+## Memory
+  Add an “Add to Watchlist” feature, that persists when you load the site
+
+---
+
+## Performance
+  Use debounce for the search mechanism
+
+---
+
+## Data manipulation
+  Add sort by year, rating, title (A-Z)
+
+---
+
+## Loading states
+Replace the boring “Loading…” text with a skeleton and shimmering effect
+
+---
+
+Remember: Focus on the logic and data flow first. Once the "search" and "details" logic works, put on your designer hat and make it look like a blockbuster!
+
+Good luck, and happy coding!
