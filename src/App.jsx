@@ -1,4 +1,6 @@
 import { useState, useEffect } from 'react';
+import { Routes, Route, Link } from 'react-router-dom';
+
 import './App.css' 
 import SearchBar from './components/SearchBar'
 import Header from './components/Header'
@@ -12,12 +14,6 @@ function App() {
   const [noResults, setNoResults] = useState(false);
   
   const API_KEY = import.meta.env.VITE_OMDB_API_KEY;
-
-  const [selectedMovieId, setSelectedMovieId] = useState(null);
-
-  // const handleSearchSubmit = (searchQuery) => {
-  //   fetchMovies(searchQuery);
-  // }
   
   const fetchMovies = async (query) => {
     setNoResults(false);
@@ -64,10 +60,11 @@ function App() {
               <p>No movies found.</p>
             </div>
           )}
-          {!selectedMovieId ? (
+          <Routes>
+            <Route path="/" element={
               <div className='movie-results'>
                 {movies.map((movie) => (
-                  <div key={movie.imdbID} onClick={() => setSelectedMovieId(movie.imdbID)}>
+                  <Link to={`/movie/${movie.imdbID}`} key={movie.imdbID}>
                     <MovieCard 
                       movie={{
                         id: movie.imdbID,
@@ -76,17 +73,13 @@ function App() {
                         poster: movie.Poster
                       }} 
                     />             
-                  </div>
+                  </Link>
                 )
                 )}
               </div>
-            ) : (
-              <MovieDetails
-                id={selectedMovieId}
-                onBack={() => setSelectedMovieId(null)}
-              />
-            )
-          }
+            } />
+            <Route path="/movie/:id" element={<MovieDetails />} />
+          </Routes>
         </main>
       </div>
     </>

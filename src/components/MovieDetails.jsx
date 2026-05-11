@@ -1,14 +1,15 @@
 import { useEffect, useState } from "react";
+import { useParams, useNavigate } from "react-router-dom";
 import Button from "./Button";
 
-function MovieDetails({id, onBack}) {
+function MovieDetails() {
+    const { id } = useParams();
+    const navigate = useNavigate();
     const [movie, setMovie] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
 
     const API_KEY = import.meta.env.VITE_OMDB_API_KEY;
-
-    // const {title, year, rating, poster} = movie
 
     useEffect(() => {
         const fetchingMovie = async () => {
@@ -33,7 +34,7 @@ function MovieDetails({id, onBack}) {
 
     return (
         <div className="movie-details">
-            <Button onClick={onBack}>Back to Search</Button>
+            <Button onClick={() => navigate("/")}>Back to Search</Button>
             <div>
                 <img src={movie.Poster} alt={movie.Title}/>
                 <div>
