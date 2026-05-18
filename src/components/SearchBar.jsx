@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react"
+import './SearchBar.css';
 
 function SearchBar({onSearch}) {
     const [inputValue, setInputValue] = useState("")

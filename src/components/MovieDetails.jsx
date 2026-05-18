@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import Button from "./Button";
+import './MovieDetails.css';
 
 function MovieDetails() {
     const { id } = useParams();

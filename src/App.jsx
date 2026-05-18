@@ -1,5 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Routes, Route, Link } from 'react-router-dom';
+import { useTheme } from './context/ThemeContext';
+
 
 import './App.css' 
 import SearchBar from './components/SearchBar'
@@ -12,7 +14,8 @@ function App() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [noResults, setNoResults] = useState(false);
-  
+  const { theme } = useTheme();
+
   const API_KEY = import.meta.env.VITE_OMDB_API_KEY;
   
   const fetchMovies = async (query) => {
@@ -48,7 +51,7 @@ function App() {
 
   return (
     <>
-      <div className="app-container">
+      <div className={`app-container ${theme}`}>
         <Header name={"Ofek Cofman"}/>
         <main>
           <SearchBar onSearch={fetchMovies}/>

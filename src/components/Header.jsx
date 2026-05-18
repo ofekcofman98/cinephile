@@ -1,10 +1,20 @@
-// import './header.css'
+import { useTheme } from '../context/ThemeContext';
+import './Header.css';
 
 function Header({ name }) {
+    const { theme, toggleTheme } = useTheme();
+
     return (
         <header>
-            <h1>Movies</h1>
-            <h2>By {name}</h2>
+            <div className="header-content">
+                <div>
+                    <h1>Movies</h1>
+                    <h2>By {name}</h2>
+                </div>
+            </div>
+            <button className="theme-toggle" onClick={toggleTheme}>
+                {theme === 'dark' ? '☀️ Light' : '🌙 Dark'}
+            </button>
         </header>
     )
 }
