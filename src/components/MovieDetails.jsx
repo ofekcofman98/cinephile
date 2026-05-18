@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import Button from "./Button";
+import WatchListButton from "./WatchListButton";
 import './MovieDetails.css';
 
 function MovieDetails() {
@@ -29,25 +30,29 @@ function MovieDetails() {
         fetchingMovie();
     }, [id, API_KEY])
 
-    if (loading) return <p>Loading movie details...</p>
-    if (error) return <p style={{ color: 'red' }}>{error}</p>
-    if (!movie) return <p>Movie not found.</p>
-
     return (
-        <div className="movie-details">
-            <Button onClick={() => navigate("/")}>Back to Search</Button>
-            <div>
-                <img src={movie.Poster} alt={movie.Title}/>
-                <div>
-                    <h1>{movie.Title}</h1>
-                    <p><strong>Year:</strong> {movie.Year}</p>
-                    <p><strong>Rating:</strong> {movie.imdbRating}/10</p>
-                    <p><strong>Genre:</strong> {movie.Genre}</p>
-                    <p><strong>Cast:</strong> {movie.Actors}</p>
-                    <p><strong>Plot:</strong> {movie.Plot}</p>
+        <>
+            {loading && <p>Loading movie details...</p>}
+            {error && <p style={{ color: 'red' }}>{error}</p>}
+            {!loading && !error && !movie && <p>Movie not found.</p>}
+            {!loading && !error && movie && (
+                <div className="movie-details">
+                    <Button onClick={() => navigate("/")}>Back to Search</Button>
+                    <WatchListButton movie={movie} />
+                    <div>
+                        <img src={movie.Poster} alt={movie.Title}/>
+                        <div>
+                            <h1>{movie.Title}</h1>
+                            <p><strong>Year:</strong> {movie.Year}</p>
+                            <p><strong>Rating:</strong> {movie.imdbRating}/10</p>
+                            <p><strong>Genre:</strong> {movie.Genre}</p>
+                            <p><strong>Cast:</strong> {movie.Actors}</p>
+                            <p><strong>Plot:</strong> {movie.Plot}</p>
+                        </div>
+                    </div>
                 </div>
-            </div>
-        </div>
+            )}
+        </>
     );
 }
 

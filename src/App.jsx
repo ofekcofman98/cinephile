@@ -15,7 +15,7 @@ function App() {
   const [error, setError] = useState(null);
   const [noResults, setNoResults] = useState(false);
   const { theme } = useTheme();
-
+  
   const API_KEY = import.meta.env.VITE_OMDB_API_KEY;
   
   const fetchMovies = async (query) => {
