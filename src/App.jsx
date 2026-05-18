@@ -8,6 +8,8 @@ import SearchBar from './components/SearchBar'
 import Header from './components/Header'
 import MovieCard from './components/MovieCard'
 import MovieDetails from './components/MovieDetails';
+import Watchlist from './components/Watchlist';
+import MoviesGrid from './components/MoviesGrid';
 
 function App() {
   const [movies, setMovies] = useState([]);
@@ -65,23 +67,10 @@ function App() {
           )}
           <Routes>
             <Route path="/" element={
-              <div className='movie-results'>
-                {movies.map((movie) => (
-                  <Link to={`/movie/${movie.imdbID}`} key={movie.imdbID}>
-                    <MovieCard 
-                      movie={{
-                        id: movie.imdbID,
-                        title: movie.Title,
-                        year: movie.Year,
-                        poster: movie.Poster
-                      }} 
-                    />             
-                  </Link>
-                )
-                )}
-              </div>
-            } />
+              <MoviesGrid movies={movies} />
+            }/>
             <Route path="/movie/:id" element={<MovieDetails />} />
+            <Route path="/watchlist" element={<Watchlist />} />
           </Routes>
         </main>
       </div>

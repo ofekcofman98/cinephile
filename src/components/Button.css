@@ -28,46 +28,53 @@
 }
 
 .btn-watchlist-add {
-  background: transparent;
+  padding: 10px 16px;
+  background: var(--card-bg);
   color: var(--text-h);
   border: 2px solid var(--border);
+  font-size: 14px;
+  font-weight: 500;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   justify-content: center;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
 }
 
 .btn-watchlist-add:hover {
-  background: var(--accent);
-  color: white;
+  background: var(--accent-bg);
+  color: var(--accent);
   border-color: var(--accent);
   transform: translateY(-2px);
   box-shadow: var(--shadow);
 }
 
 .btn-watchlist-added {
+  padding: 10px 16px;
   background: var(--accent-bg);
   color: var(--accent);
   border: 2px solid var(--accent);
+  font-size: 14px;
+  font-weight: 500;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   justify-content: center;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
 }
 
 .btn-watchlist-added:hover {
-  background: transparent;
+  background: var(--card-bg);
   color: #ef4444;
   border-color: #ef4444;
   transform: translateY(-2px);
+  box-shadow: var(--shadow);
 }
 
 .btn-icon {
-  font-size: 20px;
-  font-weight: bold;
+  font-size: 16px;
+  font-weight: 500;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 20px;
-  height: 20px;
 }

@@ -1,4 +1,5 @@
 import { useTheme } from '../context/ThemeContext';
+import { Routes, Route, Link } from 'react-router-dom';
 import './Header.css';
 
 function Header({ name }) {
@@ -15,6 +16,11 @@ function Header({ name }) {
             <button className="theme-toggle" onClick={toggleTheme}>
                 {theme === 'dark' ? '☀️ Light' : '🌙 Dark'}
             </button>
+            <Link to="/watchlist" className="watchlist-button">
+                <button className="watchlist-button">
+                    <span className="btn-icon">💖</span>
+                </button>
+            </Link>
         </header>
     )
 }

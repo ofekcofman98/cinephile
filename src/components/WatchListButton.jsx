@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useWatchlist } from "../context/WatchlistContext";
 import Button from "./Button";
+import './Button.css';
 
 function WatchListButton({ movie }) {
     const { addMovie, removeMovie, isInWatchlist } = useWatchlist();
