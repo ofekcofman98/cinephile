@@ -6,7 +6,6 @@ import { useTheme } from './context/ThemeContext';
 import './App.css' 
 import SearchBar from './components/SearchBar'
 import Header from './components/Header'
-import MovieCard from './components/MovieCard'
 import MovieDetails from './components/MovieDetails';
 import Watchlist from './components/Watchlist';
 import MoviesGrid from './components/MoviesGrid';
@@ -17,7 +16,7 @@ function App() {
   const [error, setError] = useState(null);
   const [noResults, setNoResults] = useState(false);
   const { theme } = useTheme();
-  
+
   const API_KEY = import.meta.env.VITE_OMDB_API_KEY;
   
   const fetchMovies = async (query) => {
@@ -50,6 +49,7 @@ function App() {
   useEffect(() => {
     fetchMovies("Batman"); 
   }, []);
+
 
   return (
     <>

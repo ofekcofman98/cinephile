@@ -1,7 +1,6 @@
 import { useWatchlist } from '../context/WatchlistContext';
 import { useNavigate, Link } from 'react-router-dom';
 import Button from './Button';
-import MovieCard from './MovieCard';
 import MoviesGrid from './MoviesGrid';
 
 function Watchlist() {
