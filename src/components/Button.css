@@ -1,78 +1,86 @@
 .btn {
-  padding: 12px 24px;
+  padding: 14px 28px;
   font-size: 16px;
-  font-weight: 600;
-  border: 2px solid var(--accent);
-  border-radius: 8px;
-  background: var(--accent);
+  font-weight: 700;
+  border: none;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--gradient-start) 0%, var(--gradient-end) 100%);
   color: white;
   cursor: pointer;
   transition: all 0.3s ease;
   font-family: var(--sans);
+  box-shadow: var(--shadow);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 20px;
 }
 
 .btn:hover {
-  background: var(--accent-bg);
-  color: var(--accent);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
 }
 
 .btn:active {
-  transform: translateY(0);
+  transform: translateY(-1px);
 }
 
 .btn:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
 }
 
 .btn-watchlist-add {
-  padding: 10px 16px;
+  padding: 12px 20px;
   background: var(--card-bg);
   color: var(--text-h);
   border: 2px solid var(--border);
-  font-size: 14px;
-  font-weight: 500;
+  font-size: 15px;
+  font-weight: 600;
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   justify-content: center;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  box-shadow: var(--shadow);
+  border-radius: 12px;
+  text-transform: none;
+  letter-spacing: normal;
 }
 
 .btn-watchlist-add:hover {
   background: var(--accent-bg);
   color: var(--accent);
   border-color: var(--accent);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
 }
 
 .btn-watchlist-added {
-  padding: 10px 16px;
+  padding: 12px 20px;
   background: var(--accent-bg);
   color: var(--accent);
   border: 2px solid var(--accent);
-  font-size: 14px;
-  font-weight: 500;
+  font-size: 15px;
+  font-weight: 600;
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   justify-content: center;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  box-shadow: var(--shadow);
+  border-radius: 12px;
+  text-transform: none;
+  letter-spacing: normal;
 }
 
 .btn-watchlist-added:hover {
   background: var(--card-bg);
   color: #ef4444;
   border-color: #ef4444;
-  transform: translateY(-2px);
-  box-shadow: var(--shadow);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
 }
 
 .btn-icon {
-  font-size: 16px;
+  font-size: 18px;
   font-weight: 500;
   display: inline-flex;
   align-items: center;

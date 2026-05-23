@@ -10,6 +10,7 @@ export const ThemeProvider = ({ children }) => {
 
     useEffect(() => {
         localStorage.setItem('theme', theme);
+        document.body.className = theme;
     }, [theme]);
 
     const toggleTheme = () => {

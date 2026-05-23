@@ -9,18 +9,20 @@ function Header({ name }) {
         <header>
             <div className="header-content">
                 <div>
-                    <h1>Movies</h1>
+                    <h1>🎬 CINEPHILE</h1>
                     <h2>By {name}</h2>
                 </div>
             </div>
-            <button className="theme-toggle" onClick={toggleTheme}>
-                {theme === 'dark' ? '☀️ Light' : '🌙 Dark'}
-            </button>
-            <Link to="/watchlist" className="watchlist-button">
-                <button className="watchlist-button">
-                    <span className="btn-icon">💖</span>
+            <div className="header-buttons">
+                <button className="theme-toggle" onClick={toggleTheme}>
+                    {theme === 'dark' ? '☀️ Light' : '🌙 Dark'}
                 </button>
-            </Link>
+                <Link to="/watchlist">
+                    <button className="watchlist-button">
+                        💖 Watchlist
+                    </button>
+                </Link>
+            </div>
         </header>
     )
 }

@@ -1,0 +1,54 @@
+.sort-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 20px 0;
+  padding: 20px;
+  background: var(--card-bg);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+
+.sort-controls label {
+  color: var(--text-h);
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: 0.3px;
+}
+
+.sort-controls select {
+  padding: 10px 16px;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--text-h);
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  outline: none;
+  min-width: 200px;
+  font-family: var(--sans);
+}
+
+.sort-controls select:hover {
+  border-color: var(--accent);
+}
+
+.sort-controls select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-bg);
+}
+
+@media (max-width: 768px) {
+  .sort-controls {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .sort-controls select {
+    width: 100%;
+  }
+}

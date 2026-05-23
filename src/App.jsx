@@ -9,7 +9,7 @@ import Header from './components/Header'
 import MovieDetails from './components/MovieDetails';
 import Watchlist from './components/Watchlist';
 import MoviesGrid from './components/MoviesGrid';
-
+import Skeleton from './components/skeleton';
 function App() {
   const [movies, setMovies] = useState([]);
   const [loading, setLoading] = useState(false);
@@ -58,8 +58,14 @@ function App() {
         <main>
           <SearchBar onSearch={fetchMovies}/>
 
-          {loading && <p>Loading...</p>}
-          {error && <p style={{ color: 'red' }}>{error}</p>}
+          {loading && 
+            <div className="movie-results">
+            {Array.from({ length: 8 }).map((_, index) => (
+              <Skeleton key={index} />
+            ))}
+          </div>
+          }
+          {error && <p className="error-message">⚠️ {error}</p>}
           {noResults && (
             <div className='no-results'>
               <p>No movies found.</p>
@@ -73,6 +79,10 @@ function App() {
             <Route path="/watchlist" element={<Watchlist />} />
           </Routes>
         </main>
+        <footer className="app-footer">
+          <p>Made with 🎬 by Ofek Cofman</p>
+          <p className="footer-tagline">Your personal movie discovery hub</p>
+        </footer>
       </div>
     </>
   );
